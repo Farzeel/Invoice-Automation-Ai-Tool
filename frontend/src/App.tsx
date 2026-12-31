@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import UploadForm from './UploadForm'
 
 type ApiStatus = 'loading' | 'ok' | 'error'
 
@@ -20,11 +21,13 @@ function App() {
   }, [])
 
   return (
-    <main>
+    <main className='mx-auto max-w-xl p-6'>
       <h1>BelegPilot</h1>
       {status === 'loading' && <p>Checking backend…</p>}
       {status === 'ok' && <p>✅ Backend is connected</p>}
       {status === 'error' && <p>❌ Backend is not reachable</p>}
+
+      <UploadForm/>
     </main>
   )
 }
