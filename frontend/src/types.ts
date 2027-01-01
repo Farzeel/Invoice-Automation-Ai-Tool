@@ -20,7 +20,11 @@ export type Invoice = {
   line_items: LineItem[]
 }
 
+export type InvoiceStatus = 'needs_review' | 'approved'
+
 export type UploadResult = {
+  id: number
+  status: InvoiceStatus
   filename: string
   invoice: Invoice
   issues: string[]

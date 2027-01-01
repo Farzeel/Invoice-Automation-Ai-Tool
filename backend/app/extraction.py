@@ -79,7 +79,10 @@ Output:
 """
 
 
-def extract_invoice(content: bytes, content_type: str) -> InvoiceData:
+def extract_invoice_with_raw(
+    content: bytes,
+    content_type: str,
+) -> tuple[InvoiceData, dict]:
     encoded = base64.b64encode(content).decode()
     data_url = f"data:{content_type};base64,{encoded}"
 
@@ -99,4 +102,10 @@ def extract_invoice(content: bytes, content_type: str) -> InvoiceData:
     if response.output_parsed is None:
         raise ValueError("The model returned no structured data")
 
-    return InvoiceData.model_validate(response.output_parsed.model_dump())
+    raw_output = response.output_parsed.model_dump()
+    return InvoiceData.model_validate(raw_output), raw_output
+
+
+def extract_invoice(content: bytes, content_type: str) -> InvoiceData:
+    invoice, _ = extract_invoice_with_raw(content, content_type)
+    return invoice
