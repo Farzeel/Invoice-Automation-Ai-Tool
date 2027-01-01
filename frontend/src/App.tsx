@@ -1,33 +1,51 @@
-import { useEffect, useState } from 'react'
-import UploadForm from './UploadForm'
+import { useQuery } from '@tanstack/react-query'
+import { NavLink, Route, Routes } from 'react-router-dom'
+import { getHealth } from './api'
+import DashboardPage from './DashboardPage'
+import HomePage from './HomePage'
+import ReviewPage from './ReviewPage'
 
-type ApiStatus = 'loading' | 'ok' | 'error'
+function navClass({ isActive }: { isActive: boolean }) {
+  return `rounded px-3 py-1 ${isActive ? 'bg-blue-600 text-white' : 'border'}`
+}
+
+function BackendStatus() {
+  const health = useQuery({ queryKey: ['health'], queryFn: getHealth })
+  if (health.isPending) return <span className="text-sm">Checking backend…</span>
+  if (health.isError || health.data.status !== 'ok') {
+    return <span className="text-sm text-red-600">❌ Backend is not reachable</span>
+  }
+  return <span className="text-sm text-green-700">✅ Backend connected</span>
+}
+
+function NotFound() {
+  return <p>Page not found.</p>
+}
 
 function App() {
-  const [status, setStatus] = useState<ApiStatus>('loading')
-
-  useEffect(() => {
-    async function checkHealth() {
-      try {
-        const response = await fetch('/api/health')
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        const data: { status: string } = await response.json()
-        setStatus(data.status === 'ok' ? 'ok' : 'error')
-      } catch {
-        setStatus('error')
-      }
-    }
-    checkHealth()
-  }, [])
-
   return (
-    <main className='mx-auto max-w-xl p-6'>
-      <h1>BelegPilot</h1>
-      {status === 'loading' && <p>Checking backend…</p>}
-      {status === 'ok' && <p>✅ Backend is connected</p>}
-      {status === 'error' && <p>❌ Backend is not reachable</p>}
+    <main className="mx-auto max-w-6xl p-6">
+      <header className="mb-6 flex flex-wrap items-center gap-3">
+        <h1 className="mr-4 text-2xl font-bold">BelegPilot</h1>
+        <nav className="flex gap-2">
+          <NavLink to="/" end className={navClass}>
+            Invoices
+          </NavLink>
+          <NavLink to="/dashboard" className={navClass}>
+            Dashboard
+          </NavLink>
+        </nav>
+        <span className="ml-auto">
+          <BackendStatus />
+        </span>
+      </header>
 
-      <UploadForm/>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/invoices/:id" element={<ReviewPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </main>
   )
 }

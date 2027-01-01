@@ -30,7 +30,9 @@
     "duplicate_of": null
   },
   "invoice_046": {
-    "issues": [],
+    "issues": [
+      "missing_iban"
+    ],
     "duplicate_of": null
   },
   "invoice_047": {

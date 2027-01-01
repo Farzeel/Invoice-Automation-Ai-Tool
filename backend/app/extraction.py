@@ -2,9 +2,9 @@ import base64
 import os
 
 from openai import OpenAI
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
-from app.schemas import InvoiceData
+from app.schemas import InvoiceData, LineItem
 
 
 class ExtractedLineItem(BaseModel):
@@ -27,6 +27,22 @@ class ExtractedInvoice(BaseModel):
     iban: str | None
     vat_id: str | None
     line_items: list[ExtractedLineItem]
+
+
+SCALAR_FIELDS = (
+    "supplier_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "net_amount",
+    "vat_rate",
+    "vat_amount",
+    "gross_amount",
+    "currency",
+    "iban",
+    "vat_id",
+)
+LINE_ITEM_NUMERIC_FIELDS = ("quantity", "unit_price", "total_price")
 
 INSTRUCTIONS = """
 # Role
@@ -79,10 +95,79 @@ Output:
 """
 
 
-def extract_invoice_with_raw(
-    content: bytes,
-    content_type: str,
-) -> tuple[InvoiceData, dict]:
+def parse_extracted_invoice(raw_output: dict) -> tuple[InvoiceData, list[str]]:
+    """Convert raw AI strings into InvoiceData, keeping valid fields if some fail."""
+    try:
+        return InvoiceData.model_validate(raw_output), []
+    except ValidationError:
+        pass
+
+    empty_shell: dict = {field: None for field in SCALAR_FIELDS}
+    empty_shell["line_items"] = []
+    cleaned = dict(empty_shell)
+    parse_issues: list[str] = []
+
+    for field in SCALAR_FIELDS:
+        raw_value = raw_output.get(field)
+        if raw_value is None:
+            continue
+        try:
+            validated = InvoiceData.model_validate(empty_shell | {field: raw_value})
+            cleaned[field] = getattr(validated, field)
+        except ValidationError:
+            parse_issues.append(f"invalid_{field}")
+
+    raw_items = raw_output.get("line_items")
+    cleaned_items: list[LineItem] = []
+    had_item_error = False
+
+    if isinstance(raw_items, list):
+        for raw_item in raw_items:
+            if not isinstance(raw_item, dict):
+                had_item_error = True
+                continue
+            try:
+                cleaned_items.append(LineItem.model_validate(raw_item))
+            except ValidationError:
+                had_item_error = True
+                salvaged = _salvage_line_item(raw_item)
+                if salvaged is not None:
+                    cleaned_items.append(salvaged)
+    elif raw_items is not None:
+        had_item_error = True
+
+    if had_item_error:
+        parse_issues.append("invalid_line_items")
+
+    cleaned["line_items"] = cleaned_items
+    return InvoiceData.model_validate(cleaned), parse_issues
+
+
+def _salvage_line_item(raw_item: dict) -> LineItem | None:
+    description = raw_item.get("description")
+    if not isinstance(description, str):
+        return None
+
+    empty_item: dict = {
+        "description": description,
+        "quantity": None,
+        "unit_price": None,
+        "total_price": None,
+    }
+    salvaged = dict(empty_item)
+    for field in LINE_ITEM_NUMERIC_FIELDS:
+        val = raw_item.get(field)
+        if val is None:
+            continue
+        try:
+            parsed = LineItem.model_validate(empty_item | {field: val})
+            salvaged[field] = getattr(parsed, field)
+        except ValidationError:
+            pass
+    return LineItem.model_validate(salvaged)
+
+
+def call_openai_extraction(content: bytes, content_type: str) -> dict:
     encoded = base64.b64encode(content).decode()
     data_url = f"data:{content_type};base64,{encoded}"
 
@@ -102,10 +187,10 @@ def extract_invoice_with_raw(
     if response.output_parsed is None:
         raise ValueError("The model returned no structured data")
 
-    raw_output = response.output_parsed.model_dump()
-    return InvoiceData.model_validate(raw_output), raw_output
+    return response.output_parsed.model_dump()
 
 
 def extract_invoice(content: bytes, content_type: str) -> InvoiceData:
-    invoice, _ = extract_invoice_with_raw(content, content_type)
+    raw_output = call_openai_extraction(content, content_type)
+    invoice, _ = parse_extracted_invoice(raw_output)
     return invoice

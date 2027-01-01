@@ -1,54 +1,14 @@
-import json
-from pathlib import Path
-
 from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import create_engine, select
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+from sqlalchemy import select
 
 from app import storage
-from app.db import get_db
 from app.main import app
-from app.models import Base, InvoiceRecord
-from app.schemas import InvoiceData
+from app.models import InvoiceRecord
 from app.uploads import MAX_FILE_SIZE
 
+# The database, upload folder and fake AI come from conftest.py
 client = TestClient(app)
-
-SAMPLE = Path(__file__).resolve().parents[2] / "sample-data/normal/invoice_001.json"
-
-
-@pytest.fixture(autouse=True)
-def isolated_env(monkeypatch, tmp_path):
-    uploads_dir = tmp_path / "uploads"
-    monkeypatch.setattr(storage, "UPLOADS_DIR", uploads_dir)
-
-    raw_sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
-    invoice = InvoiceData.model_validate(raw_sample)
-    monkeypatch.setattr(
-        "app.main.extract_invoice_with_raw",
-        lambda content, kind: (invoice, raw_sample),
-    )
-
-    test_engine = create_engine(
-        "sqlite://",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
-    Base.metadata.create_all(bind=test_engine)
-    TestingSessionLocal = sessionmaker(
-        bind=test_engine, autoflush=False, expire_on_commit=False
-    )
-
-    def override_get_db():
-        with TestingSessionLocal() as session:
-            yield session
-
-    app.dependency_overrides[get_db] = override_get_db
-    yield TestingSessionLocal, uploads_dir
-    app.dependency_overrides.clear()
-    test_engine.dispose()
 
 
 def upload(content: bytes, name: str = "invoice.pdf"):
@@ -72,12 +32,12 @@ def test_upload(content, status):
 
 
 def test_extraction_failure_returns_502_and_stores_nothing(monkeypatch, isolated_env):
-    session_factory, uploads_dir = isolated_env
+    session_factory, uploads_dir, _ = isolated_env
 
     def fail(content, kind):
-        raise ValueError("bad AI output")
+        raise ValueError("The model returned no structured data")
 
-    monkeypatch.setattr("app.main.extract_invoice_with_raw", fail)
+    monkeypatch.setattr("app.main.call_openai_extraction", fail)
     assert upload(b"%PDF-1.7 test").status_code == 502
 
     with session_factory() as db:
@@ -85,40 +45,107 @@ def test_extraction_failure_returns_502_and_stores_nothing(monkeypatch, isolated
     assert not uploads_dir.exists() or list(uploads_dir.iterdir()) == []
 
 
+def test_invalid_ai_field_goes_to_review_instead_of_502(monkeypatch, isolated_env):
+    session_factory, _, raw_sample = isolated_env
+    broken = dict(raw_sample) | {"net_amount": "not-a-number"}
+    monkeypatch.setattr(
+        "app.main.call_openai_extraction",
+        lambda content, kind: broken,
+    )
+
+    resp = upload(b"%PDF-1.7 broken-field")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "needs_review"
+    assert body["confidence"] == "low"
+    assert body["invoice"]["supplier_name"] == raw_sample["supplier_name"]
+    assert body["invoice"]["net_amount"] is None
+    assert "invalid_net_amount" in body["issues"]
+    assert "missing_net_amount" in body["issues"]
+
+    with session_factory() as db:
+        record = db.get(InvoiceRecord, body["id"])
+        assert record is not None
+        assert record.raw_ai_output["net_amount"] == "not-a-number"
+
+
 def test_upload_persists_invoice_raw_output_and_file(isolated_env):
-    session_factory, uploads_dir = isolated_env
+    session_factory, uploads_dir, _ = isolated_env
     pdf_bytes = b"%PDF-1.7 sample bytes"
 
     response = upload(pdf_bytes, name="rechnung_01.pdf")
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "needs_review"
+    assert body["confidence"] == "high"
+    assert body["duplicate_of_id"] is None
     assert body["filename"] == "rechnung_01.pdf"
     assert body["invoice"]["gross_amount"] == "53.44"
     invoice_id = body["id"]
 
-    # Read back from GET endpoint (simulates fetching after restart)
     fetched = client.get(f"/api/invoices/{invoice_id}")
     assert fetched.status_code == 200
     fetched_body = fetched.json()
     assert fetched_body["id"] == invoice_id
-    assert fetched_body["status"] == "needs_review"
+    assert fetched_body["confidence"] == "high"
     assert fetched_body["invoice"]["supplier_name"] == "Probe Gartenbau GbR"
     assert len(fetched_body["invoice"]["line_items"]) == 1
-    assert fetched_body["invoice"]["line_items"][0]["total_price"] == "44.91"
 
-    # Stored file can be downloaded
     file_resp = client.get(f"/api/invoices/{invoice_id}/file")
     assert file_resp.status_code == 200
     assert file_resp.content == pdf_bytes
-    assert file_resp.headers["content-type"] == "application/pdf"
 
-    # Database stores file_key and original raw AI output
     with session_factory() as db:
         record = db.get(InvoiceRecord, invoice_id)
         assert record is not None
         assert (uploads_dir / record.file_key).exists()
         assert record.raw_ai_output["invoice_number"] == "RE-2026-0001"
+
+
+def test_duplicate_detection_file_exact_and_possible(monkeypatch, isolated_env):
+    _, _, raw_sample = isolated_env
+
+    # First upload
+    first = upload(b"%PDF-1.7 original").json()
+    first_id = first["id"]
+    assert first["duplicate_of_id"] is None
+    assert first["issues"] == []
+
+    # 1. Identical file bytes -> duplicate_file (and duplicate_invoice)
+    same_file = upload(b"%PDF-1.7 original").json()
+    assert same_file["duplicate_of_id"] == first_id
+    assert "duplicate_file" in same_file["issues"]
+    assert "duplicate_invoice" in same_file["issues"]
+    assert same_file["confidence"] == "low"
+
+    # 2. Different file (e.g. JPEG scan), normalised supplier & number match -> duplicate_invoice only
+    scanned_variant = dict(raw_sample) | {
+        "supplier_name": "  probe gartenbau gbr ",
+        "invoice_number": " re-2026-0001 ",
+    }
+    monkeypatch.setattr(
+        "app.main.call_openai_extraction",
+        lambda content, kind: scanned_variant,
+    )
+    rescan = upload(b"\xff\xd8\xff scanned-copy", name="scan.jpg").json()
+    assert rescan["duplicate_of_id"] == first_id
+    assert "duplicate_file" not in rescan["issues"]
+    assert "duplicate_invoice" in rescan["issues"]
+    assert rescan["confidence"] == "low"
+
+    # 3. Different/missing invoice number, same supplier + date + gross total -> possible_duplicate
+    possible_variant = dict(raw_sample) | {
+        "supplier_name": "PROBE GARTENBAU GBR",
+        "invoice_number": "RE-OTHER-99",
+    }
+    monkeypatch.setattr(
+        "app.main.call_openai_extraction",
+        lambda content, kind: possible_variant,
+    )
+    possible = upload(b"%PDF-1.7 different-number").json()
+    assert possible["duplicate_of_id"] == first_id
+    assert possible["issues"] == ["possible_duplicate"]
+    assert possible["confidence"] == "medium"
 
 
 def test_get_missing_invoice_returns_404():

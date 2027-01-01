@@ -4,10 +4,11 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: belegpilot
-      POSTGRES_PASSWORD: belegpilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-belegpilot}
       POSTGRES_DB: belegpilot
     ports:
-      - "5432:5432"
+      # Only for running the backend outside Docker during development
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -16,5 +17,33 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Secrets (OPENAI_API_KEY, S3 settings) come from backend/.env at runtime.
+    # They are never copied into the image.
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      # environment wins over env_file, so the container talks to the postgres service
+      DATABASE_URL: postgresql+psycopg://belegpilot:${POSTGRES_PASSWORD:-belegpilot}@postgres:5432/belegpilot
+      TRUST_PROXY_HEADERS: "1"
+    volumes:
+      - uploads_data:/app/uploads
+      - ./backend/eval_results:/app/eval_results:ro
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
 volumes:
   postgres_data:
+  uploads_data:

@@ -20,9 +20,26 @@ class InvoiceRecord(Base):
         default=lambda: datetime.now(timezone.utc),
     )
     status: Mapped[str] = mapped_column(String(32), default="needs_review")
+    approved_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    confidence: Mapped[str] = mapped_column(
+        String(16), default="low", server_default="low"
+    )
     filename: Mapped[str] = mapped_column(String(255))
     content_type: Mapped[str] = mapped_column(String(64))
     file_key: Mapped[str] = mapped_column(String(255), unique=True)
+    file_hash: Mapped[str] = mapped_column(
+        String(64), index=True, server_default=""
+    )
+    duplicate_of_id: Mapped[int | None] = mapped_column(
+        ForeignKey(
+            "invoices.id",
+            ondelete="SET NULL",
+            name="fk_invoices_duplicate_of_id",
+        ),
+        nullable=True,
+    )
 
     supplier_name: Mapped[str | None] = mapped_column(Text, nullable=True)
     invoice_number: Mapped[str | None] = mapped_column(String(128), nullable=True)
@@ -89,20 +106,57 @@ class LineItemRecord(Base):
     invoice: Mapped[InvoiceRecord] = relationship(back_populates="line_items")
 
 
+SCALAR_COLUMNS = (
+    "supplier_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "net_amount",
+    "vat_rate",
+    "vat_amount",
+    "gross_amount",
+    "currency",
+    "iban",
+    "vat_id",
+)
+
+
+def apply_invoice_data(record: InvoiceRecord, invoice: InvoiceData) -> None:
+    """Overwrite the editable invoice fields and line items with reviewed data."""
+    for column in SCALAR_COLUMNS:
+        setattr(record, column, getattr(invoice, column))
+    record.line_items = [
+        LineItemRecord(
+            position=index,
+            description=item.description,
+            quantity=item.quantity,
+            unit_price=item.unit_price,
+            total_price=item.total_price,
+        )
+        for index, item in enumerate(invoice.line_items)
+    ]
+
+
 def build_invoice_record(
     *,
     filename: str,
     content_type: str,
     file_key: str,
+    file_hash: str,
     invoice: InvoiceData,
     issues: list[str],
+    confidence: str,
+    duplicate_of_id: int | None,
     raw_ai_output: dict,
 ) -> InvoiceRecord:
     return InvoiceRecord(
         status="needs_review",
+        confidence=confidence,
         filename=filename,
         content_type=content_type,
         file_key=file_key,
+        file_hash=file_hash,
+        duplicate_of_id=duplicate_of_id,
         supplier_name=invoice.supplier_name,
         invoice_number=invoice.invoice_number,
         invoice_date=invoice.invoice_date,
