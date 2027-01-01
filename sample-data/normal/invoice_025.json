@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Muster IT-Service UG",
+  "invoice_number": "RE-2026-0025",
+  "invoice_date": "2026-07-28",
+  "due_date": "2026-08-04",
+  "net_amount": "723.96",
+  "vat_rate": "7",
+  "vat_amount": "50.68",
+  "gross_amount": "774.64",
+  "currency": "EUR",
+  "iban": "DE86000000003713453204",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Büroklammern",
+      "quantity": "4",
+      "unit_price": "1.29",
+      "total_price": "5.16"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "12",
+      "unit_price": "59.90",
+      "total_price": "718.80"
+    }
+  ]
+}

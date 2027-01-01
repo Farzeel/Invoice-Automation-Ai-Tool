@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Muster IT-Service UG",
+  "invoice_number": "RE-2026-0005",
+  "invoice_date": "2026-11-22",
+  "due_date": "2026-12-06",
+  "net_amount": "62.10",
+  "vat_rate": "19",
+  "vat_amount": "11.80",
+  "gross_amount": "73.90",
+  "currency": "EUR",
+  "iban": "DE73000000005884882440",
+  "vat_id": "DE224956459",
+  "line_items": [
+    {
+      "description": "Versandkosten",
+      "quantity": "9",
+      "unit_price": "6.90",
+      "total_price": "62.10"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Demo Druckerei e.K.",
+  "invoice_number": "RE-2026-0028",
+  "invoice_date": "2026-09-19",
+  "due_date": null,
+  "net_amount": "170.67",
+  "vat_rate": "7",
+  "vat_amount": "11.95",
+  "gross_amount": "182.62",
+  "currency": "EUR",
+  "iban": "DE31000000005111349421",
+  "vat_id": "DE047659674",
+  "line_items": [
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "12",
+      "unit_price": "4.99",
+      "total_price": "59.88"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "11",
+      "unit_price": "1.29",
+      "total_price": "14.19"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "14",
+      "unit_price": "6.90",
+      "total_price": "96.60"
+    }
+  ]
+}

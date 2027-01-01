@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0010",
+  "invoice_date": "2026-04-02",
+  "due_date": null,
+  "net_amount": "11.61",
+  "vat_rate": "7",
+  "vat_amount": "0.81",
+  "gross_amount": "12.42",
+  "currency": "EUR",
+  "iban": "DE89000000002615507143",
+  "vat_id": "DE164109919",
+  "line_items": [
+    {
+      "description": "Büroklammern",
+      "quantity": "9",
+      "unit_price": "1.29",
+      "total_price": "11.61"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0001",
+  "invoice_date": "2026-04-25",
+  "due_date": "2026-05-02",
+  "net_amount": "44.91",
+  "vat_rate": "19",
+  "vat_amount": "8.53",
+  "gross_amount": "53.44",
+  "currency": "EUR",
+  "iban": "DE88000000009030148007",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "9",
+      "unit_price": "4.99",
+      "total_price": "44.91"
+    }
+  ]
+}

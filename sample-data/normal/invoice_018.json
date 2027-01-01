@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0018",
+  "invoice_date": "2026-10-05",
+  "due_date": null,
+  "net_amount": "2003.98",
+  "vat_rate": "7",
+  "vat_amount": "140.28",
+  "gross_amount": "2144.26",
+  "currency": "EUR",
+  "iban": "DE78000000001346922426",
+  "vat_id": "DE053839920",
+  "line_items": [
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "7",
+      "unit_price": "95.00",
+      "total_price": "665.00"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "10",
+      "unit_price": "6.90",
+      "total_price": "69.00"
+    },
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "7",
+      "unit_price": "180.00",
+      "total_price": "1260.00"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "2",
+      "unit_price": "4.99",
+      "total_price": "9.98"
+    }
+  ]
+}

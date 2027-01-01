@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Testwerk Elektro GmbH",
+  "invoice_number": "RE-2026-0022",
+  "invoice_date": "2026-10-11",
+  "due_date": "2026-10-18",
+  "net_amount": "271.17",
+  "vat_rate": "7",
+  "vat_amount": "18.98",
+  "gross_amount": "290.15",
+  "currency": "EUR",
+  "iban": "DE05000000009800068571",
+  "vat_id": "DE226161867",
+  "line_items": [
+    {
+      "description": "Büroklammern",
+      "quantity": "9",
+      "unit_price": "1.29",
+      "total_price": "11.61"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "4",
+      "unit_price": "4.99",
+      "total_price": "19.96"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "4",
+      "unit_price": "59.90",
+      "total_price": "239.60"
+    }
+  ]
+}

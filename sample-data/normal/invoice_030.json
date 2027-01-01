@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0030",
+  "invoice_date": "2026-06-04",
+  "due_date": "2026-07-04",
+  "net_amount": "1712.26",
+  "vat_rate": "7",
+  "vat_amount": "119.86",
+  "gross_amount": "1832.12",
+  "currency": "EUR",
+  "iban": "DE88000000003580822352",
+  "vat_id": "DE326283245",
+  "line_items": [
+    {
+      "description": "Büroklammern",
+      "quantity": "14",
+      "unit_price": "1.29",
+      "total_price": "18.06"
+    },
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "13",
+      "unit_price": "95.00",
+      "total_price": "1235.00"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "6",
+      "unit_price": "59.90",
+      "total_price": "359.40"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "20",
+      "unit_price": "4.99",
+      "total_price": "99.80"
+    }
+  ]
+}

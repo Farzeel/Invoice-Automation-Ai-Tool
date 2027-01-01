@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Beispiel Bürobedarf GmbH",
+  "invoice_number": "RE-2026-0004",
+  "invoice_date": "2026-04-09",
+  "due_date": null,
+  "net_amount": "3443.38",
+  "vat_rate": "7",
+  "vat_amount": "241.04",
+  "gross_amount": "3684.42",
+  "currency": "EUR",
+  "iban": "DE94000000002840104345",
+  "vat_id": "DE830075810",
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "18",
+      "unit_price": "180.00",
+      "total_price": "3240.00"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "10",
+      "unit_price": "4.99",
+      "total_price": "49.90"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "20",
+      "unit_price": "6.90",
+      "total_price": "138.00"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "12",
+      "unit_price": "1.29",
+      "total_price": "15.48"
+    }
+  ]
+}

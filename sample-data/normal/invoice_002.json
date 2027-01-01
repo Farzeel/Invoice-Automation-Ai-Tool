@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0002",
+  "invoice_date": "2026-09-16",
+  "due_date": null,
+  "net_amount": "34.93",
+  "vat_rate": "19",
+  "vat_amount": "6.64",
+  "gross_amount": "41.57",
+  "currency": "EUR",
+  "iban": "DE59000000009443935785",
+  "vat_id": "DE697808098",
+  "line_items": [
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "7",
+      "unit_price": "4.99",
+      "total_price": "34.93"
+    }
+  ]
+}

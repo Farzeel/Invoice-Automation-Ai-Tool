@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Muster IT-Service UG",
+  "invoice_number": "RE-2026-0015",
+  "invoice_date": "2026-08-31",
+  "due_date": "2026-09-30",
+  "net_amount": "2904.51",
+  "vat_rate": "19",
+  "vat_amount": "551.86",
+  "gross_amount": "3456.37",
+  "currency": "EUR",
+  "iban": "DE95000000000405126228",
+  "vat_id": "DE707577342",
+  "line_items": [
+    {
+      "description": "Büroklammern",
+      "quantity": "19",
+      "unit_price": "1.29",
+      "total_price": "24.51"
+    },
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "16",
+      "unit_price": "180.00",
+      "total_price": "2880.00"
+    }
+  ]
+}

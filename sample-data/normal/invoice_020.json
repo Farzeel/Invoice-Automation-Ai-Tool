@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Demo Druckerei e.K.",
+  "invoice_number": "RE-2026-0020",
+  "invoice_date": "2026-12-10",
+  "due_date": "2026-12-24",
+  "net_amount": "1315.87",
+  "vat_rate": "19",
+  "vat_amount": "250.02",
+  "gross_amount": "1565.89",
+  "currency": "EUR",
+  "iban": "DE79000000000311570307",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "8",
+      "unit_price": "95.00",
+      "total_price": "760.00"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "9",
+      "unit_price": "59.90",
+      "total_price": "539.10"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "13",
+      "unit_price": "1.29",
+      "total_price": "16.77"
+    }
+  ]
+}

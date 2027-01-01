@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0006",
+  "invoice_date": "2026-05-19",
+  "due_date": "2026-05-26",
+  "net_amount": "1978.50",
+  "vat_rate": "19",
+  "vat_amount": "375.92",
+  "gross_amount": "2354.42",
+  "currency": "EUR",
+  "iban": "DE67000000000240251661",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "6",
+      "unit_price": "180.00",
+      "total_price": "1080.00"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "15",
+      "unit_price": "59.90",
+      "total_price": "898.50"
+    }
+  ]
+}

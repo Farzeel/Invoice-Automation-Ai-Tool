@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Testwerk Elektro GmbH",
+  "invoice_number": "RE-2026-0023",
+  "invoice_date": "2026-01-23",
+  "due_date": null,
+  "net_amount": "1710.70",
+  "vat_rate": "19",
+  "vat_amount": "325.03",
+  "gross_amount": "2035.73",
+  "currency": "EUR",
+  "iban": "DE88000000003311931853",
+  "vat_id": "DE684095277",
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "2",
+      "unit_price": "180.00",
+      "total_price": "360.00"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "3",
+      "unit_price": "6.90",
+      "total_price": "20.70"
+    },
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "14",
+      "unit_price": "95.00",
+      "total_price": "1330.00"
+    }
+  ]
+}

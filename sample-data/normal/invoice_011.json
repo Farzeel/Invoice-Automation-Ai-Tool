@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Testwerk Elektro GmbH",
+  "invoice_number": "RE-2026-0011",
+  "invoice_date": "2026-01-10",
+  "due_date": null,
+  "net_amount": "1980.00",
+  "vat_rate": "19",
+  "vat_amount": "376.20",
+  "gross_amount": "2356.20",
+  "currency": "EUR",
+  "iban": "DE91000000001320763135",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "11",
+      "unit_price": "180.00",
+      "total_price": "1980.00"
+    }
+  ]
+}

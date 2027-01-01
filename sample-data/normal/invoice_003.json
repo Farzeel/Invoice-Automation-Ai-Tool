@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Beispiel Bürobedarf GmbH",
+  "invoice_number": "RE-2026-0003",
+  "invoice_date": "2026-06-22",
+  "due_date": null,
+  "net_amount": "628.49",
+  "vat_rate": "19",
+  "vat_amount": "119.41",
+  "gross_amount": "747.90",
+  "currency": "EUR",
+  "iban": "DE61000000001631775357",
+  "vat_id": "DE385451171",
+  "line_items": [
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "11",
+      "unit_price": "4.99",
+      "total_price": "54.89"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "9",
+      "unit_price": "59.90",
+      "total_price": "539.10"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "5",
+      "unit_price": "6.90",
+      "total_price": "34.50"
+    }
+  ]
+}

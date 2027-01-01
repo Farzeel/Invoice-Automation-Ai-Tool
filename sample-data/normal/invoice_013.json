@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0013",
+  "invoice_date": "2026-06-23",
+  "due_date": null,
+  "net_amount": "1477.92",
+  "vat_rate": "19",
+  "vat_amount": "280.80",
+  "gross_amount": "1758.72",
+  "currency": "EUR",
+  "iban": "DE17000000002379074819",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Versandkosten",
+      "quantity": "4",
+      "unit_price": "6.90",
+      "total_price": "27.60"
+    },
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "8",
+      "unit_price": "180.00",
+      "total_price": "1440.00"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "8",
+      "unit_price": "1.29",
+      "total_price": "10.32"
+    }
+  ]
+}

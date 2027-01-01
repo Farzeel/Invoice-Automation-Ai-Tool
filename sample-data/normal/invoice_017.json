@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Demo Druckerei e.K.",
+  "invoice_number": "RE-2026-0017",
+  "invoice_date": "2026-07-28",
+  "due_date": "2026-08-27",
+  "net_amount": "4008.86",
+  "vat_rate": "19",
+  "vat_amount": "761.68",
+  "gross_amount": "4770.54",
+  "currency": "EUR",
+  "iban": "DE73000000000251837136",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "18",
+      "unit_price": "180.00",
+      "total_price": "3240.00"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "1",
+      "unit_price": "4.99",
+      "total_price": "4.99"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "3",
+      "unit_price": "1.29",
+      "total_price": "3.87"
+    },
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "8",
+      "unit_price": "95.00",
+      "total_price": "760.00"
+    }
+  ]
+}
