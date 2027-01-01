@@ -1,0 +1,164 @@
+{
+  "date": "2027-01-01T16:51:03Z",
+  "model": "gpt-6-luna",
+  "file_count": 2,
+  "failed_count": 0,
+  "overall": {
+    "files": 2,
+    "failed": 0,
+    "fields_correct": 22,
+    "fields_total": 22,
+    "field_accuracy": 100.0,
+    "line_items_matched": 6,
+    "line_items_total": 6,
+    "line_item_accuracy": 100.0,
+    "issues_correct": 2,
+    "issues_total": 2,
+    "issue_accuracy": 100.0
+  },
+  "by_group": {
+    "difficult": {
+      "files": 2,
+      "failed": 0,
+      "fields_correct": 22,
+      "fields_total": 22,
+      "field_accuracy": 100.0,
+      "line_items_matched": 6,
+      "line_items_total": 6,
+      "line_item_accuracy": 100.0,
+      "issues_correct": 2,
+      "issues_total": 2,
+      "issue_accuracy": 100.0
+    }
+  },
+  "by_field": {
+    "supplier_name": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "invoice_number": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "invoice_date": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "due_date": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "net_amount": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "vat_rate": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "vat_amount": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "gross_amount": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "currency": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "iban": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "vat_id": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "line_items": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 100.0
+    }
+  },
+  "files": [
+    {
+      "group": "difficult",
+      "name": "invoice_041",
+      "document": "difficult/invoice_041.pdf",
+      "failed": false,
+      "error": null,
+      "field_matches": {
+        "supplier_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "due_date": true,
+        "net_amount": true,
+        "vat_rate": true,
+        "vat_amount": true,
+        "gross_amount": true,
+        "currency": true,
+        "iban": true,
+        "vat_id": true
+      },
+      "fields_correct": 11,
+      "fields_total": 11,
+      "mismatches": {},
+      "line_items_exact": true,
+      "line_items_matched": 4,
+      "line_items_total": 4,
+      "expected_issues": [
+        "total_mismatch"
+      ],
+      "actual_issues": [
+        "total_mismatch"
+      ],
+      "issues_match": true
+    },
+    {
+      "group": "difficult",
+      "name": "invoice_042",
+      "document": "difficult/invoice_042.pdf",
+      "failed": false,
+      "error": null,
+      "field_matches": {
+        "supplier_name": true,
+        "invoice_number": true,
+        "invoice_date": true,
+        "due_date": true,
+        "net_amount": true,
+        "vat_rate": true,
+        "vat_amount": true,
+        "gross_amount": true,
+        "currency": true,
+        "iban": true,
+        "vat_id": true
+      },
+      "fields_correct": 11,
+      "fields_total": 11,
+      "mismatches": {},
+      "line_items_exact": true,
+      "line_items_matched": 2,
+      "line_items_total": 2,
+      "expected_issues": [
+        "vat_mismatch"
+      ],
+      "actual_issues": [
+        "vat_mismatch"
+      ],
+      "issues_match": true
+    }
+  ]
+}
