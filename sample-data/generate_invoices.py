@@ -79,7 +79,11 @@ def make_data(index: int) -> InvoiceData:
     })
 
 
-def draw_pdf(data: InvoiceData, path: Path) -> None:
+def draw_pdf(
+    data: InvoiceData,
+    path: Path,
+    vat_lines: list[tuple[str, Decimal]] | None = None,
+) -> None:
     pdf = canvas.Canvas(str(path), pagesize=A4, invariant=1)
     y = 790
 
@@ -96,8 +100,10 @@ def draw_pdf(data: InvoiceData, path: Path) -> None:
         line(f"USt-IdNr.: {data.vat_id}", header_x)
     y -= 20
     line("RECHNUNG", font="Helvetica-Bold", gap=25)
-    line(f"{random.choice(NUMBER_LABELS)}: {data.invoice_number}")
-    line(f"Rechnungsdatum: {german_date(data.invoice_date)}")
+    if data.invoice_number:
+        line(f"{random.choice(NUMBER_LABELS)}: {data.invoice_number}")
+    if data.invoice_date:
+        line(f"Rechnungsdatum: {german_date(data.invoice_date)}")
     if data.due_date:
         line(f"Zahlbar bis: {german_date(data.due_date)}")
     y -= 20
@@ -121,11 +127,13 @@ def draw_pdf(data: InvoiceData, path: Path) -> None:
 
     y -= 15
     line(f"Nettobetrag: {german_money(data.net_amount)}", 330)
-    line(f"MwSt. {data.vat_rate} %: {german_money(data.vat_amount)}", 330)
+    for label, amount in vat_lines or [(f"MwSt. {data.vat_rate} %", data.vat_amount)]:
+        line(f"{label}: {german_money(amount)}", 330)
     line(f"Gesamtbetrag: {german_money(data.gross_amount)}", 330, font="Helvetica-Bold")
     y -= 30
-    iban = " ".join(data.iban[i:i + 4] for i in range(0, len(data.iban), 4))
-    line(f"IBAN: {iban}")
+    if data.iban:
+        iban = " ".join(data.iban[i:i + 4] for i in range(0, len(data.iban), 4))
+        line(f"IBAN: {iban}")
     line("Synthetische Testdaten - keine echte Rechnung", gap=0)
     pdf.save()
 

@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0045",
+  "invoice_date": null,
+  "due_date": null,
+  "net_amount": "2788.20",
+  "vat_rate": "7",
+  "vat_amount": "195.17",
+  "gross_amount": "2983.37",
+  "currency": "EUR",
+  "iban": "DE07000000003662012810",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "18",
+      "unit_price": "95.00",
+      "total_price": "1710.00"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "18",
+      "unit_price": "59.90",
+      "total_price": "1078.20"
+    }
+  ]
+}

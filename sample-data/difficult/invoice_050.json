@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0050",
+  "invoice_date": "2026-07-25",
+  "due_date": null,
+  "net_amount": "1255.70",
+  "vat_rate": "19",
+  "vat_amount": "238.58",
+  "gross_amount": "1493.28",
+  "currency": "EUR",
+  "iban": "DE39000000000682281553",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Versandkosten",
+      "quantity": "3",
+      "unit_price": "6.90",
+      "total_price": "20.70"
+    },
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "13",
+      "unit_price": "95.00",
+      "total_price": "1235.00"
+    }
+  ]
+}

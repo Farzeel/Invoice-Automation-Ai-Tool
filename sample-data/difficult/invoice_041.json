@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Muster IT-Service UG",
+  "invoice_number": "RE-2026-0041",
+  "invoice_date": "2026-04-17",
+  "due_date": "2026-05-17",
+  "net_amount": "522.10",
+  "vat_rate": "19",
+  "vat_amount": "99.20",
+  "gross_amount": "631.30",
+  "currency": "EUR",
+  "iban": "DE82000000004767105785",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Versandkosten",
+      "quantity": "16",
+      "unit_price": "6.90",
+      "total_price": "110.40"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "13",
+      "unit_price": "1.29",
+      "total_price": "16.77"
+    },
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "2",
+      "unit_price": "180.00",
+      "total_price": "360.00"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "7",
+      "unit_price": "4.99",
+      "total_price": "34.93"
+    }
+  ]
+}

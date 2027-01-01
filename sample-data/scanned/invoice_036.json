@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0036",
+  "invoice_date": "2026-06-10",
+  "due_date": "2026-06-24",
+  "net_amount": "1156.67",
+  "vat_rate": "7",
+  "vat_amount": "80.97",
+  "gross_amount": "1237.64",
+  "currency": "EUR",
+  "iban": "DE68000000007717592285",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Toner schwarz",
+      "quantity": "14",
+      "unit_price": "59.90",
+      "total_price": "838.60"
+    },
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "2",
+      "unit_price": "95.00",
+      "total_price": "190.00"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "3",
+      "unit_price": "1.29",
+      "total_price": "3.87"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "18",
+      "unit_price": "6.90",
+      "total_price": "124.20"
+    }
+  ]
+}

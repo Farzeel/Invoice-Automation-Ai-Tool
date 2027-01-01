@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Testwerk Elektro GmbH",
+  "invoice_number": "RE-2026-0037",
+  "invoice_date": "2026-10-23",
+  "due_date": "2026-11-22",
+  "net_amount": "49.90",
+  "vat_rate": "7",
+  "vat_amount": "3.49",
+  "gross_amount": "53.39",
+  "currency": "EUR",
+  "iban": "DE55000000007372860242",
+  "vat_id": "DE952452258",
+  "line_items": [
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "10",
+      "unit_price": "4.99",
+      "total_price": "49.90"
+    }
+  ]
+}

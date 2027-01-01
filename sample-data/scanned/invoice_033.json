@@ -1,0 +1,21 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0033",
+  "invoice_date": "2026-08-03",
+  "due_date": "2026-08-10",
+  "net_amount": "900.00",
+  "vat_rate": "19",
+  "vat_amount": "171.00",
+  "gross_amount": "1071.00",
+  "currency": "EUR",
+  "iban": "DE10000000009095848384",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "5",
+      "unit_price": "180.00",
+      "total_price": "900.00"
+    }
+  ]
+}

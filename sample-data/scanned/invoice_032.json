@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Probe Gartenbau GbR",
+  "invoice_number": "RE-2026-0032",
+  "invoice_date": "2026-03-05",
+  "due_date": "2026-03-12",
+  "net_amount": "429.86",
+  "vat_rate": "7",
+  "vat_amount": "30.09",
+  "gross_amount": "459.95",
+  "currency": "EUR",
+  "iban": "DE56000000004070378921",
+  "vat_id": "DE619659571",
+  "line_items": [
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "14",
+      "unit_price": "4.99",
+      "total_price": "69.86"
+    },
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "2",
+      "unit_price": "180.00",
+      "total_price": "360.00"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0031",
+  "invoice_date": "2026-10-26",
+  "due_date": null,
+  "net_amount": "323.86",
+  "vat_rate": "19",
+  "vat_amount": "61.53",
+  "gross_amount": "385.39",
+  "currency": "EUR",
+  "iban": "DE52000000000922121676",
+  "vat_id": "DE092285142",
+  "line_items": [
+    {
+      "description": "Toner schwarz",
+      "quantity": "3",
+      "unit_price": "59.90",
+      "total_price": "179.70"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "18",
+      "unit_price": "6.90",
+      "total_price": "124.20"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "4",
+      "unit_price": "4.99",
+      "total_price": "19.96"
+    }
+  ]
+}

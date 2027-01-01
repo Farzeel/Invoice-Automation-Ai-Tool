@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Testwerk Elektro GmbH",
+  "invoice_number": "RE-2026-0035",
+  "invoice_date": "2026-09-26",
+  "due_date": "2026-10-26",
+  "net_amount": "204.21",
+  "vat_rate": "19",
+  "vat_amount": "38.80",
+  "gross_amount": "243.01",
+  "currency": "EUR",
+  "iban": "DE28000000007427910944",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Toner schwarz",
+      "quantity": "3",
+      "unit_price": "59.90",
+      "total_price": "179.70"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "19",
+      "unit_price": "1.29",
+      "total_price": "24.51"
+    }
+  ]
+}

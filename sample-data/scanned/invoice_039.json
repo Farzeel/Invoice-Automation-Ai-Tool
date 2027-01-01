@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Muster IT-Service UG",
+  "invoice_number": "RE-2026-0039",
+  "invoice_date": "2026-03-19",
+  "due_date": null,
+  "net_amount": "2156.40",
+  "vat_rate": "19",
+  "vat_amount": "409.72",
+  "gross_amount": "2566.12",
+  "currency": "EUR",
+  "iban": "DE95000000000649821629",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Toner schwarz",
+      "quantity": "14",
+      "unit_price": "59.90",
+      "total_price": "838.60"
+    },
+    {
+      "description": "Versandkosten",
+      "quantity": "12",
+      "unit_price": "6.90",
+      "total_price": "82.80"
+    },
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "13",
+      "unit_price": "95.00",
+      "total_price": "1235.00"
+    }
+  ]
+}

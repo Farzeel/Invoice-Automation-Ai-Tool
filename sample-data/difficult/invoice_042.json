@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0042",
+  "invoice_date": "2026-02-06",
+  "due_date": "2026-02-13",
+  "net_amount": "2259.80",
+  "vat_rate": "19",
+  "vat_amount": "434.36",
+  "gross_amount": "2694.16",
+  "currency": "EUR",
+  "iban": "DE75000000001615892810",
+  "vat_id": "DE681192097",
+  "line_items": [
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "12",
+      "unit_price": "180.00",
+      "total_price": "2160.00"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "20",
+      "unit_price": "4.99",
+      "total_price": "99.80"
+    }
+  ]
+}

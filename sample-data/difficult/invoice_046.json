@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Testwerk Elektro GmbH",
+  "invoice_number": "RE-2026-0046",
+  "invoice_date": "2026-01-15",
+  "due_date": null,
+  "net_amount": "3118.40",
+  "vat_rate": "7",
+  "vat_amount": "218.29",
+  "gross_amount": "3336.69",
+  "currency": "EUR",
+  "iban": null,
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Toner schwarz",
+      "quantity": "16",
+      "unit_price": "59.90",
+      "total_price": "958.40"
+    },
+    {
+      "description": "Wartung Netzwerk",
+      "quantity": "12",
+      "unit_price": "180.00",
+      "total_price": "2160.00"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Demo Druckerei e.K.",
+  "invoice_number": "RE-2026-0047",
+  "invoice_date": "2026-06-22",
+  "due_date": "2026-06-29",
+  "net_amount": "99.90",
+  "vat_rate": null,
+  "vat_amount": "14.18",
+  "gross_amount": "114.08",
+  "currency": "EUR",
+  "iban": "DE65000000003609643115",
+  "vat_id": "DE514830670",
+  "line_items": [
+    {
+      "description": "Fachbuch",
+      "quantity": "2",
+      "unit_price": "20.00",
+      "total_price": "40.00"
+    },
+    {
+      "description": "Toner schwarz",
+      "quantity": "1",
+      "unit_price": "59.90",
+      "total_price": "59.90"
+    }
+  ]
+}

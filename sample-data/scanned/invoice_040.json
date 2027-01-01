@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Fiktiv Logistik AG",
+  "invoice_number": "RE-2026-0040",
+  "invoice_date": "2026-10-01",
+  "due_date": "2026-10-15",
+  "net_amount": "101.45",
+  "vat_rate": "19",
+  "vat_amount": "19.28",
+  "gross_amount": "120.73",
+  "currency": "EUR",
+  "iban": "DE43000000006727384337",
+  "vat_id": null,
+  "line_items": [
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "1",
+      "unit_price": "95.00",
+      "total_price": "95.00"
+    },
+    {
+      "description": "Büroklammern",
+      "quantity": "5",
+      "unit_price": "1.29",
+      "total_price": "6.45"
+    }
+  ]
+}

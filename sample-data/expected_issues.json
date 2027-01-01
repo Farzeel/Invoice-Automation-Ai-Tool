@@ -1,0 +1,54 @@
+{
+  "invoice_041": {
+    "issues": [
+      "total_mismatch"
+    ],
+    "duplicate_of": null
+  },
+  "invoice_042": {
+    "issues": [
+      "vat_mismatch"
+    ],
+    "duplicate_of": null
+  },
+  "invoice_043": {
+    "issues": [
+      "due_before_invoice_date"
+    ],
+    "duplicate_of": null
+  },
+  "invoice_044": {
+    "issues": [
+      "missing_invoice_number"
+    ],
+    "duplicate_of": null
+  },
+  "invoice_045": {
+    "issues": [
+      "missing_invoice_date"
+    ],
+    "duplicate_of": null
+  },
+  "invoice_046": {
+    "issues": [],
+    "duplicate_of": null
+  },
+  "invoice_047": {
+    "issues": [],
+    "duplicate_of": null
+  },
+  "invoice_048": {
+    "issues": [],
+    "duplicate_of": "normal/invoice_001"
+  },
+  "invoice_049": {
+    "issues": [],
+    "duplicate_of": "normal/invoice_002"
+  },
+  "invoice_050": {
+    "issues": [
+      "total_mismatch"
+    ],
+    "duplicate_of": null
+  }
+}

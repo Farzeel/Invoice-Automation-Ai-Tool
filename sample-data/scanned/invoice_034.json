@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Demo Druckerei e.K.",
+  "invoice_number": "RE-2026-0034",
+  "invoice_date": "2026-01-31",
+  "due_date": "2026-02-07",
+  "net_amount": "1724.97",
+  "vat_rate": "7",
+  "vat_amount": "120.75",
+  "gross_amount": "1845.72",
+  "currency": "EUR",
+  "iban": "DE20000000005644219119",
+  "vat_id": "DE628742260",
+  "line_items": [
+    {
+      "description": "Beratung (Stunde)",
+      "quantity": "18",
+      "unit_price": "95.00",
+      "total_price": "1710.00"
+    },
+    {
+      "description": "Druckerpapier A4",
+      "quantity": "3",
+      "unit_price": "4.99",
+      "total_price": "14.97"
+    }
+  ]
+}
